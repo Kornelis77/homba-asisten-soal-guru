@@ -92,6 +92,10 @@
       <div class="apptitle">ASISTEN SOAL GURU</div>
       <div class="appsmall">Khusus Akun Pijar</div>
 
+      <label>Tautan Pijar Sekolah</label>
+      <input type="text" id="f-link" placeholder="Contoh: portal.pijarsekolah.id/smpn3paguyaman" autocomplete="off">
+      <div class="tiny">Setiap sekolah punya tautan Pijar sendiri — tempel tautan sekolah Bapak/Ibu di sini. Aplikasi selalu masuk lewat tautan ini.</div>
+
       <label>NPSN</label>
       <input type="text" id="f-npsn" autocomplete="off">
       <label>Email Pijar</label>
@@ -199,6 +203,7 @@
   try {
     var saved = JSON.parse(localStorage.getItem('hasg_login') || 'null');
     if(saved){
+      $('f-link').value = saved.link || '';
       $('f-npsn').value = saved.npsn || '';
       $('f-email').value = saved.email || '';
       if(saved.remember && saved.pass){ $('f-pass').value = saved.pass; $('f-ingat').checked = true; }
@@ -218,7 +223,7 @@
   // ---------- Layar 1 ----------
   $('btn-masuk').addEventListener('click', function(){
     var ok = true;
-    ['f-npsn','f-email','f-pass'].forEach(function(id){
+    ['f-link','f-npsn','f-email','f-pass'].forEach(function(id){
       var el = $(id); var empty = !el.value.trim();
       el.classList.toggle('err', empty); if(empty) ok = false;
     });
@@ -227,6 +232,7 @@
     try {
       var ingat = $('f-ingat').checked;
       localStorage.setItem('hasg_login', JSON.stringify({
+        link: $('f-link').value.trim(),
         npsn: $('f-npsn').value.trim(), email: $('f-email').value.trim(),
         remember: ingat, pass: ingat ? $('f-pass').value : ''
       }));
