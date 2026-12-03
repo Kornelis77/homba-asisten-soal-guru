@@ -6,76 +6,76 @@
 <title>HOMBA ASISTEN SOAL GURU — Versi Web Uji</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif; }
-  body { background:#0d0518; color:#f5eeda; padding:24px 12px 40px; }
-  h1 { text-align:center; color:#f0c94a; font-size:20px; letter-spacing:1px; }
-  .sub { text-align:center; color:#c9b8e8; font-size:12.5px; margin:6px auto 20px; max-width:560px; line-height:1.6; }
-  .phone { width:330px; margin:0 auto; background:#160a29; border:2px solid #d4af37; border-radius:30px; padding:16px 14px 20px; min-height:600px; box-shadow:0 0 24px rgba(212,175,55,.25); }
-  .notch { width:90px; height:5px; background:#3a2560; border-radius:3px; margin:0 auto 14px; }
+  body { background:#E7ECF3; color:#22314A; padding:24px 12px 40px; }
+  h1 { text-align:center; color:#17365D; font-size:20px; letter-spacing:1px; }
+  .sub { text-align:center; color:#5B6B82; font-size:12.5px; margin:6px auto 20px; max-width:560px; line-height:1.6; }
+  .phone { width:330px; margin:0 auto; background:#FFFFFF; border:1.5px solid #C9D4E4; border-radius:30px; padding:16px 14px 20px; min-height:600px; box-shadow:0 10px 30px rgba(23,54,93,.15); }
+  .notch { width:90px; height:5px; background:#D9E1EC; border-radius:3px; margin:0 auto 14px; }
   .screen { display:none; }
   .screen.on { display:block; }
-  .ring { width:120px; height:120px; border:3px solid #d4af37; border-radius:50%; margin:10px auto 10px; overflow:hidden; background:radial-gradient(circle at 50% 35%, #3a1c66, #160a29); box-shadow:0 0 18px rgba(212,175,55,.35); }
+  .ring { width:120px; height:120px; border:3px solid #C9962E; border-radius:50%; margin:10px auto 10px; overflow:hidden; background:radial-gradient(circle at 50% 35%, #FFFFFF, #E8EFF8); box-shadow:0 4px 14px rgba(23,54,93,.15); }
   .ring img { width:100%; height:100%; object-fit:cover; object-position:50% 18%; display:block; }
-  .appname { text-align:center; font-size:23px; font-weight:800; color:#fff; letter-spacing:3px; }
-  .apptitle { text-align:center; font-size:13px; font-weight:700; color:#f0c94a; letter-spacing:2px; margin-top:4px; }
-  .appsmall { text-align:center; font-size:10.5px; color:#9d8bc7; margin:4px 0 14px; }
-  label { font-size:11px; color:#c9b8e8; display:block; margin:12px 2px 5px; font-weight:600; }
+  .appname { text-align:center; font-size:23px; font-weight:800; color:#17365D; letter-spacing:3px; }
+  .apptitle { text-align:center; font-size:13px; font-weight:700; color:#B8860B; letter-spacing:2px; margin-top:4px; }
+  .appsmall { text-align:center; font-size:10.5px; color:#7A8799; margin:4px 0 14px; }
+  label { font-size:11px; color:#3D4E68; display:block; margin:12px 2px 5px; font-weight:600; }
   input[type=text], input[type=email], input[type=password], input[type=number], select, textarea {
-    width:100%; background:#22103d; border:1px solid #4b2f7d; border-radius:10px; padding:11px 12px;
-    font-size:13px; color:#efe8ff; outline:none; font-family:inherit;
+    width:100%; background:#F7F9FC; border:1px solid #C9D4E4; border-radius:10px; padding:11px 12px;
+    font-size:13px; color:#1F2A3D; outline:none; font-family:inherit;
   }
-  input:focus, select:focus, textarea:focus { border-color:#d4af37; }
-  input.err { border-color:#e05a5a; }
-  select option, select optgroup { background:#22103d; color:#efe8ff; }
-  .btn { margin-top:18px; background:linear-gradient(180deg,#f0c94a,#c9962e); color:#1c1000; font-weight:800; text-align:center; padding:13px; border-radius:12px; font-size:14px; letter-spacing:.5px; cursor:pointer; border:none; width:100%; }
-  .btn.ghost { background:transparent; border:1.5px solid #d4af37; color:#f0c94a; }
+  input:focus, select:focus, textarea:focus { border-color:#2456A6; box-shadow:0 0 0 3px rgba(36,86,166,.13); }
+  input.err { border-color:#D64545; }
+  select option, select optgroup { background:#FFFFFF; color:#1F2A3D; }
+  .btn { margin-top:18px; background:linear-gradient(180deg,#2456A6,#173F7E); color:#FFFFFF; font-weight:800; text-align:center; padding:13px; border-radius:12px; font-size:14px; letter-spacing:.5px; cursor:pointer; border:none; width:100%; }
+  .btn.ghost { background:#FFFFFF; border:1.5px solid #2456A6; color:#2456A6; }
   .btn:disabled { opacity:.45; cursor:default; }
-  .note { margin-top:12px; font-size:10.5px; color:#9d8bc7; text-align:center; line-height:1.5; }
-  .errnote { color:#ff9a9a; font-size:11px; text-align:center; margin-top:10px; min-height:14px; }
-  .remember { display:flex; align-items:center; gap:9px; font-size:12.5px; color:#efe8ff; margin-top:15px; cursor:pointer; font-weight:600; }
-  .remember input { width:18px; height:18px; accent-color:#d4af37; flex:none; }
+  .note { margin-top:12px; font-size:10.5px; color:#7A8799; text-align:center; line-height:1.5; }
+  .errnote { color:#D64545; font-size:11px; text-align:center; margin-top:10px; min-height:14px; }
+  .remember { display:flex; align-items:center; gap:9px; font-size:12.5px; color:#22314A; margin-top:15px; cursor:pointer; font-weight:600; }
+  .remember input { width:18px; height:18px; accent-color:#2456A6; flex:none; }
   .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
-  .topbar .t { font-size:15px; font-weight:800; color:#fff; letter-spacing:.5px; }
-  .topbar .t span { color:#f0c94a; }
-  .keluar { font-size:10.5px; color:#9d8bc7; border:1px solid #4b2f7d; padding:4px 9px; border-radius:14px; cursor:pointer; background:none; }
-  .quote { background:#22103d; border:1px solid #4b2f7d; border-left:4px solid #d4af37; border-radius:12px; padding:14px 12px; text-align:center; }
-  .quote .q { font-size:17px; font-weight:800; color:#fff; font-style:italic; letter-spacing:.3px; }
-  .quote .a { font-size:11.5px; color:#f0c94a; margin-top:5px; font-weight:600; }
-  .keybox { background:#0f0620; border:1px solid #4b2f7d; border-radius:12px; padding:11px 12px; margin-top:14px; }
-  .keybox .h { font-size:11px; color:#f0c94a; font-weight:700; letter-spacing:.5px; margin-bottom:6px; }
+  .topbar .t { font-size:15px; font-weight:800; color:#17365D; letter-spacing:.5px; }
+  .topbar .t span { color:#B8860B; }
+  .keluar { font-size:10.5px; color:#5B6B82; border:1px solid #C9D4E4; padding:4px 9px; border-radius:14px; cursor:pointer; background:none; }
+  .quote { background:#F2F6FB; border:1px solid #DCE5F0; border-left:4px solid #C9962E; border-radius:12px; padding:14px 12px; text-align:center; }
+  .quote .q { font-size:17px; font-weight:800; color:#17365D; font-style:italic; letter-spacing:.3px; }
+  .quote .a { font-size:11.5px; color:#B8860B; margin-top:5px; font-weight:600; }
+  .keybox { background:#F7F9FC; border:1px solid #DCE5F0; border-radius:12px; padding:11px 12px; margin-top:14px; }
+  .keybox .h { font-size:11px; color:#17365D; font-weight:700; letter-spacing:.5px; margin-bottom:6px; }
   .keybox .st { font-size:11px; margin-top:6px; }
-  .keybox a { color:#f0c94a; }
-  .sect { font-size:11px; color:#c9b8e8; margin:15px 2px 7px; letter-spacing:.5px; font-weight:700; }
-  .sect b { color:#f0c94a; }
+  .keybox a { color:#2456A6; }
+  .sect { font-size:11px; color:#3D4E68; margin:15px 2px 7px; letter-spacing:.5px; font-weight:700; }
+  .sect b { color:#B8860B; }
   .pills { display:flex; flex-wrap:wrap; gap:7px; }
-  .pill { border:1px solid #d4af37; color:#f0c94a; border-radius:20px; padding:6px 13px; font-size:12px; font-weight:600; cursor:pointer; background:none; }
-  .pill.fill { background:#d4af37; color:#1c1000; }
-  .sublbl { font-size:10.5px; color:#9d8bc7; margin:10px 2px 6px; font-weight:600; }
-  .tiny { font-size:10px; color:#8f7fb8; margin-top:5px; line-height:1.45; }
-  .trow { display:flex; justify-content:space-between; align-items:center; background:#22103d; border:1px solid #4b2f7d; border-radius:10px; padding:7px 10px; margin-bottom:6px; font-size:12.5px; }
+  .pill { border:1px solid #2456A6; color:#2456A6; border-radius:20px; padding:6px 13px; font-size:12px; font-weight:600; cursor:pointer; background:#FFFFFF; }
+  .pill.fill { background:#2456A6; color:#FFFFFF; }
+  .sublbl { font-size:10.5px; color:#7A8799; margin:10px 2px 6px; font-weight:600; }
+  .tiny { font-size:10px; color:#7A8799; margin-top:5px; line-height:1.45; }
+  .trow { display:flex; justify-content:space-between; align-items:center; background:#F7F9FC; border:1px solid #DCE5F0; border-radius:10px; padding:7px 10px; margin-bottom:6px; font-size:12.5px; }
   .trow input { width:58px; text-align:center; padding:6px; }
   .sumline { display:flex; justify-content:space-between; font-size:12.5px; margin-top:8px; }
-  .sumline b { color:#f0c94a; }
-  .okline { color:#8be08b; font-weight:700; }
-  .warnline { color:#ffb3b3; font-weight:700; }
-  .upbtn { display:block; width:100%; background:#22103d; border:1.5px dashed #d4af37; color:#f0c94a; border-radius:12px; padding:13px; text-align:center; font-size:13px; font-weight:700; cursor:pointer; }
-  .upname { font-size:11px; color:#8be08b; margin-top:6px; text-align:center; min-height:13px; word-break:break-all; }
-  .konteks { background:#22103d; border:1px solid #4b2f7d; border-left:4px solid #d4af37; border-radius:12px; padding:11px 12px; font-size:12.5px; line-height:1.6; }
-  .konteks b { color:#f0c94a; }
-  .proses { background:#0f0620; border:1px solid #4b2f7d; border-radius:12px; padding:12px; }
-  .proses .r { font-size:12.5px; padding:6px 0; color:#6f5fa3; display:flex; gap:9px; align-items:flex-start; line-height:1.45; }
-  .proses .r.done { color:#8be08b; }
-  .proses .r.run { color:#f0c94a; font-weight:700; }
-  .proses .r.bad { color:#ffb3b3; }
-  .proses .r.info { color:#9d8bc7; }
-  .bar { height:8px; background:#2a1650; border-radius:5px; margin:6px 0 2px; overflow:hidden; display:none; }
-  .bar i { display:block; height:100%; width:0%; background:linear-gradient(90deg,#c9962e,#f0c94a); border-radius:5px; transition:width .15s; }
+  .sumline b { color:#17365D; }
+  .okline { color:#1E9E50; font-weight:700; }
+  .warnline { color:#D64545; font-weight:700; }
+  .upbtn { display:block; width:100%; background:#F7F9FC; border:1.5px dashed #2456A6; color:#2456A6; border-radius:12px; padding:13px; text-align:center; font-size:13px; font-weight:700; cursor:pointer; }
+  .upname { font-size:11px; color:#1E9E50; margin-top:6px; text-align:center; min-height:13px; word-break:break-all; }
+  .konteks { background:#F2F6FB; border:1px solid #DCE5F0; border-left:4px solid #C9962E; border-radius:12px; padding:11px 12px; font-size:12.5px; line-height:1.6; }
+  .konteks b { color:#17365D; }
+  .proses { background:#F7F9FC; border:1px solid #DCE5F0; border-radius:12px; padding:12px; }
+  .proses .r { font-size:12.5px; padding:6px 0; color:#94A3B8; display:flex; gap:9px; align-items:flex-start; line-height:1.45; }
+  .proses .r.done { color:#1E9E50; }
+  .proses .r.run { color:#17365D; font-weight:700; }
+  .proses .r.bad { color:#D64545; }
+  .proses .r.info { color:#64748B; }
+  .bar { height:8px; background:#E2E8F0; border-radius:5px; margin:6px 0 2px; overflow:hidden; display:none; }
+  .bar i { display:block; height:100%; width:0%; background:linear-gradient(90deg,#2456A6,#3B82F6); border-radius:5px; transition:width .15s; }
   .hasil { display:flex; gap:8px; margin-top:16px; }
   .hasil .btn { flex:1; margin-top:0; font-size:11.5px; padding:12px 6px; }
-  .preview { background:#0f0620; border:1px solid #4b2f7d; border-radius:12px; padding:12px; margin-top:14px; max-height:340px; overflow-y:auto; display:none; }
-  .preview .pq { font-size:12px; line-height:1.55; margin-bottom:11px; color:#efe8ff; }
-  .preview .pq b { color:#f0c94a; }
-  .preview .pk { font-size:11px; color:#8be08b; }
-  .preview .ph { font-size:11px; color:#f0c94a; font-weight:700; letter-spacing:.5px; margin:12px 0 8px; }
+  .preview { background:#F7F9FC; border:1px solid #DCE5F0; border-radius:12px; padding:12px; margin-top:14px; max-height:340px; overflow-y:auto; display:none; }
+  .preview .pq { font-size:12px; line-height:1.55; margin-bottom:11px; color:#24344D; }
+  .preview .pq b { color:#17365D; }
+  .preview .pk { font-size:11px; color:#1E9E50; }
+  .preview .ph { font-size:11px; color:#17365D; font-weight:700; letter-spacing:.5px; margin:12px 0 8px; }
 </style>
 </head>
 <body>
@@ -144,7 +144,7 @@
 
       <div class="sect"><b>3.</b> BUKU PANDUAN GURU</div>
       <textarea id="f-buku" rows="6" placeholder="Tulis di sini materi yang diajarkan…"></textarea>
-      <div class="tiny">Tulis materi apa saja yang diajarkan, <b style="color:#f0c94a">lengkap dengan judul babnya</b> — dari tulisan inilah soal disusun. Makin lengkap materinya, makin bagus soalnya.</div>
+      <div class="tiny">Tulis materi apa saja yang diajarkan, <b style="color:#B8860B">lengkap dengan judul babnya</b> — dari tulisan inilah soal disusun. Makin lengkap materinya, makin bagus soalnya.</div>
 
       <div class="sect"><b>4.</b> JENIS SOAL &amp; JUMLAH SOAL</div>
       <div id="jenis-list"></div>
@@ -224,13 +224,13 @@
       if(saved.remember && saved.pass){ $('f-pass').value = saved.pass; $('f-ingat').checked = true; }
     }
     var savedKey = localStorage.getItem('hasg_key') || '';
-    if(savedKey){ $('f-key').value = savedKey; $('key-status').innerHTML = '<span style="color:#8be08b">Kunci tersimpan di perangkat ini ✓ — soal disusun dengan AI Google.</span>'; }
+    if(savedKey){ $('f-key').value = savedKey; $('key-status').innerHTML = '<span style="color:#1E9E50">Kunci tersimpan di perangkat ini ✓ — soal disusun dengan AI Google.</span>'; }
   } catch(e){}
 
   $('f-key').addEventListener('change', function(){
     var k = this.value.trim();
     try {
-      if(k){ localStorage.setItem('hasg_key', k); $('key-status').innerHTML = '<span style="color:#8be08b">Kunci tersimpan di perangkat ini ✓ — soal disusun dengan AI Google.</span>'; }
+      if(k){ localStorage.setItem('hasg_key', k); $('key-status').innerHTML = '<span style="color:#1E9E50">Kunci tersimpan di perangkat ini ✓ — soal disusun dengan AI Google.</span>'; }
       else { localStorage.removeItem('hasg_key'); $('key-status').textContent = ''; }
     } catch(e){}
   });
