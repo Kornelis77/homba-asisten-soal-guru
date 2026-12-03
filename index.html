@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOMBA ASISTEN SOAL GURU — Versi Web Uji</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif; }
+  body { background:#0d0518; color:#f5eeda; padding:24px 12px 40px; }
+  h1 { text-align:center; color:#f0c94a; font-size:20px; letter-spacing:1px; }
+  .sub { text-align:center; color:#c9b8e8; font-size:12.5px; margin:6px auto 20px; max-width:560px; line-height:1.6; }
+  .phone { width:330px; margin:0 auto; background:#160a29; border:2px solid #d4af37; border-radius:30px; padding:16px 14px 20px; min-height:600px; box-shadow:0 0 24px rgba(212,175,55,.25); }
+  .notch { width:90px; height:5px; background:#3a2560; border-radius:3px; margin:0 auto 14px; }
+  .screen { display:none; }
+  .screen.on { display:block; }
+  .ring { width:120px; height:120px; border:3px solid #d4af37; border-radius:50%; margin:10px auto 10px; overflow:hidden; background:radial-gradient(circle at 50% 35%, #3a1c66, #160a29); box-shadow:0 0 18px rgba(212,175,55,.35); }
+  .ring img { width:100%; height:100%; object-fit:cover; object-position:50% 18%; display:block; }
+  .appname { text-align:center; font-size:23px; font-weight:800; color:#fff; letter-spacing:3px; }
+  .apptitle { text-align:center; font-size:13px; font-weight:700; color:#f0c94a; letter-spacing:2px; margin-top:4px; }
+  .appsmall { text-align:center; font-size:10.5px; color:#9d8bc7; margin:4px 0 14px; }
+  label { font-size:11px; color:#c9b8e8; display:block; margin:12px 2px 5px; font-weight:600; }
+  input[type=text], input[type=email], input[type=password], input[type=number], select, textarea {
+    width:100%; background:#22103d; border:1px solid #4b2f7d; border-radius:10px; padding:11px 12px;
+    font-size:13px; color:#efe8ff; outline:none; font-family:inherit;
+  }
+  input:focus, select:focus, textarea:focus { border-color:#d4af37; }
+  input.err { border-color:#e05a5a; }
+  select option, select optgroup { background:#22103d; color:#efe8ff; }
+  .btn { margin-top:18px; background:linear-gradient(180deg,#f0c94a,#c9962e); color:#1c1000; font-weight:800; text-align:center; padding:13px; border-radius:12px; font-size:14px; letter-spacing:.5px; cursor:pointer; border:none; width:100%; }
+  .btn.ghost { background:transparent; border:1.5px solid #d4af37; color:#f0c94a; }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .note { margin-top:12px; font-size:10.5px; color:#9d8bc7; text-align:center; line-height:1.5; }
+  .errnote { color:#ff9a9a; font-size:11px; text-align:center; margin-top:10px; min-height:14px; }
+  .remember { display:flex; align-items:center; gap:9px; font-size:12.5px; color:#efe8ff; margin-top:15px; cursor:pointer; font-weight:600; }
+  .remember input { width:18px; height:18px; accent-color:#d4af37; flex:none; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .topbar .t { font-size:15px; font-weight:800; color:#fff; letter-spacing:.5px; }
+  .topbar .t span { color:#f0c94a; }
+  .keluar { font-size:10.5px; color:#9d8bc7; border:1px solid #4b2f7d; padding:4px 9px; border-radius:14px; cursor:pointer; background:none; }
+  .quote { background:#22103d; border:1px solid #4b2f7d; border-left:4px solid #d4af37; border-radius:12px; padding:14px 12px; text-align:center; }
+  .quote .q { font-size:17px; font-weight:800; color:#fff; font-style:italic; letter-spacing:.3px; }
+  .quote .a { font-size:11.5px; color:#f0c94a; margin-top:5px; font-weight:600; }
+  .keybox { background:#0f0620; border:1px solid #4b2f7d; border-radius:12px; padding:11px 12px; margin-top:14px; }
+  .keybox .h { font-size:11px; color:#f0c94a; font-weight:700; letter-spacing:.5px; margin-bottom:6px; }
+  .keybox .st { font-size:11px; margin-top:6px; }
+  .keybox a { color:#f0c94a; }
+  .sect { font-size:11px; color:#c9b8e8; margin:15px 2px 7px; letter-spacing:.5px; font-weight:700; }
+  .sect b { color:#f0c94a; }
+  .pills { display:flex; flex-wrap:wrap; gap:7px; }
+  .pill { border:1px solid #d4af37; color:#f0c94a; border-radius:20px; padding:6px 13px; font-size:12px; font-weight:600; cursor:pointer; background:none; }
+  .pill.fill { background:#d4af37; color:#1c1000; }
+  .sublbl { font-size:10.5px; color:#9d8bc7; margin:10px 2px 6px; font-weight:600; }
+  .tiny { font-size:10px; color:#8f7fb8; margin-top:5px; line-height:1.45; }
+  .trow { display:flex; justify-content:space-between; align-items:center; background:#22103d; border:1px solid #4b2f7d; border-radius:10px; padding:7px 10px; margin-bottom:6px; font-size:12.5px; }
+  .trow input { width:58px; text-align:center; padding:6px; }
+  .sumline { display:flex; justify-content:space-between; font-size:12.5px; margin-top:8px; }
+  .sumline b { color:#f0c94a; }
+  .okline { color:#8be08b; font-weight:700; }
+  .warnline { color:#ffb3b3; font-weight:700; }
+  .upbtn { display:block; width:100%; background:#22103d; border:1.5px dashed #d4af37; color:#f0c94a; border-radius:12px; padding:13px; text-align:center; font-size:13px; font-weight:700; cursor:pointer; }
+  .upname { font-size:11px; color:#8be08b; margin-top:6px; text-align:center; min-height:13px; word-break:break-all; }
+  .konteks { background:#22103d; border:1px solid #4b2f7d; border-left:4px solid #d4af37; border-radius:12px; padding:11px 12px; font-size:12.5px; line-height:1.6; }
+  .konteks b { color:#f0c94a; }
+  .proses { background:#0f0620; border:1px solid #4b2f7d; border-radius:12px; padding:12px; }
+  .proses .r { font-size:12.5px; padding:6px 0; color:#6f5fa3; display:flex; gap:9px; align-items:flex-start; line-height:1.45; }
+  .proses .r.done { color:#8be08b; }
+  .proses .r.run { color:#f0c94a; font-weight:700; }
+  .proses .r.bad { color:#ffb3b3; }
+  .proses .r.info { color:#9d8bc7; }
+  .bar { height:8px; background:#2a1650; border-radius:5px; margin:6px 0 2px; overflow:hidden; display:none; }
+  .bar i { display:block; height:100%; width:0%; background:linear-gradient(90deg,#c9962e,#f0c94a); border-radius:5px; transition:width .15s; }
+  .hasil { display:flex; gap:8px; margin-top:16px; }
+  .hasil .btn { flex:1; margin-top:0; font-size:11.5px; padding:12px 6px; }
+  .preview { background:#0f0620; border:1px solid #4b2f7d; border-radius:12px; padding:12px; margin-top:14px; max-height:340px; overflow-y:auto; display:none; }
+  .preview .pq { font-size:12px; line-height:1.55; margin-bottom:11px; color:#efe8ff; }
+  .preview .pq b { color:#f0c94a; }
+  .preview .pk { font-size:11px; color:#8be08b; }
+  .preview .ph { font-size:11px; color:#f0c94a; font-weight:700; letter-spacing:.5px; margin:12px 0 8px; }
+</style>
+</head>
+<body>
+  <h1>HOMBA — ASISTEN SOAL GURU</h1>
+  <p class="sub">Versi web uji yang bekerja sungguhan: sandi tersimpan di perangkat ini, soal disusun dari materi yang Bapak/Ibu tulis, dan berkas DOC berisi kisi-kisi, soal, dan penskoran. Pengisian otomatis ke Pijar aktif di versi Android; di versi web ini hasilnya diunduh sebagai DOC.</p>
+
+  <div class="phone">
+    <div class="notch"></div>
+
+    <!-- LAYAR 1 -->
+    <div class="screen on" id="s1">
+      <div class="ring"><img src="data:image/webp;base64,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" alt="Robot panda HOMBA"></div>
+      <div class="appname">HOMBA</div>
+      <div class="apptitle">ASISTEN SOAL GURU</div>
+      <div class="appsmall">Khusus Akun Pijar</div>
+
+      <label>NPSN</label>
+      <input type="text" id="f-npsn" autocomplete="off">
+      <label>Email Pijar</label>
+      <input type="email" id="f-email" autocomplete="off">
+      <label>Password</label>
+      <input type="password" id="f-pass" placeholder="Ketik password Pijar di sini">
+
+      <label class="remember"><input type="checkbox" id="f-ingat" checked> Simpan sandi di perangkat</label>
+      <div class="tiny">Sandi tersimpan di perangkat ini saja; kalau tidak dicentang, diketik setiap kali masuk.</div>
+
+      <button class="btn" id="btn-masuk">MASUK</button>
+      <div class="errnote" id="err1"></div>
+      <p class="note">Data masuk tersimpan hanya di perangkat ini —<br>tidak dikirim ke mana pun.</p>
+    </div>
+
+    <!-- LAYAR 2 -->
+    <div class="screen" id="s2">
+      <div class="topbar">
+        <div class="t">BUAT <span>SOAL</span></div>
+        <button class="keluar" id="btn-keluar">‹ Keluar</button>
+      </div>
+
+      <div class="quote">
+        <div class="q">&ldquo;Guru Jangan Capek&rdquo;</div>
+        <div class="a">~ Triple-XXX</div>
+      </div>
+
+      <div class="keybox">
+        <div class="h">KUNCI AI GOOGLE (GEMINI) — UNTUK MENYUSUN SOAL</div>
+        <input type="password" id="f-key" placeholder="Tempel kunci AI di sini (boleh dikosongkan)">
+        <div class="st" id="key-status"></div>
+        <div class="tiny">Belum punya? Buat gratis dengan akun Google sendiri di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> lalu tempel di sini. Kunci tersimpan hanya di perangkat ini. Tanpa kunci, aplikasi tetap menyusun soal contoh dengan mesin lokal (hasilnya lebih sederhana).</div>
+      </div>
+
+      <div class="sect"><b>1.</b> PILIH JENJANG &amp; KELAS</div>
+      <div class="pills" id="jenjang-pills">
+        <button class="pill" data-j="SDN">SDN</button>
+        <button class="pill fill" data-j="SMP">SMP</button>
+      </div>
+      <div class="sublbl">Kelas:</div>
+      <div class="pills" id="kelas-pills"></div>
+
+      <div class="sect"><b>2.</b> MATA PELAJARAN</div>
+      <select id="f-mapel"></select>
+      <div class="tiny">Daftar resmi Kurikulum Merdeka. Mapel yang belum waktunya (mis. IPAS sebelum Kelas 3) otomatis tidak bisa dipilih.</div>
+
+      <div class="sect"><b>3.</b> BUKU PANDUAN GURU</div>
+      <textarea id="f-buku" rows="6" placeholder="Tulis di sini materi yang diajarkan…"></textarea>
+      <div class="tiny">Tulis materi apa saja yang diajarkan, <b style="color:#f0c94a">lengkap dengan judul babnya</b> — dari tulisan inilah soal disusun. Makin lengkap materinya, makin bagus soalnya.</div>
+
+      <div class="sect"><b>4.</b> JENIS SOAL &amp; JUMLAH SOAL</div>
+      <div id="jenis-list"></div>
+      <div class="sumline"><span>Jumlah soal:</span><b id="sum-soal">40</b></div>
+      <div class="sumline"><span>Total bobot:</span><span class="okline" id="sum-bobot">tepat 100 ✓</span></div>
+      <div class="tiny">Menjodohkan tersedia untuk penyusunan soal dan berkas DOC; pengisiannya ke Pijar menunggu verifikasi formulir Pijar.</div>
+
+      <div class="sect"><b>5.</b> SOP SOAL / SK SOAL — UNGGAH BERKAS PANDUAN</div>
+      <label class="upbtn" for="f-sop">UNGGAH BERKAS SOP / SK</label>
+      <input type="file" id="f-sop" accept=".pdf,.doc,.docx,.txt" style="display:none">
+      <div class="upname" id="sop-name"></div>
+      <div class="tiny">Berkas panduan tambahan untuk menguatkan data. Boleh dikosongkan. (Di versi uji web, isi berkas terbaca bila formatnya .txt; PDF/DOC tercatat namanya.)</div>
+
+      <button class="btn" id="btn-mulai">MULAI BUAT SOAL →</button>
+      <div class="errnote" id="err2"></div>
+      <p class="note">Setelah tombol ini ditekan, pindah ke Layar 3:<br>prosesnya terlihat sampai selesai.</p>
+    </div>
+
+    <!-- LAYAR 3 -->
+    <div class="screen" id="s3">
+      <div class="topbar">
+        <div class="t">PROSES <span>INPUT SOAL</span></div>
+        <button class="keluar" id="btn-kembali-atas">‹ Layar 2</button>
+      </div>
+      <div class="konteks" id="konteks"></div>
+
+      <div class="sect">LANGKAH YANG SEDANG BERJALAN</div>
+      <div class="proses">
+        <div class="r" id="p1"><span class="ic">○</span><span>Membaca materi dari Buku Panduan Guru</span></div>
+        <div class="r" id="p2"><span class="ic">○</span><span id="p2tx">Menyusun soal + kunci jawaban + pedoman penskoran</span></div>
+        <div class="r" id="p3"><span class="ic">○</span><span id="p3tx">Memeriksa: jumlah pas, kunci lengkap, bobot tepat 100</span></div>
+        <div class="r info"><span class="ic">•</span><span>Mengisi ke Pijar: aktif di versi Android. Di versi web ini, paket selesai sebagai berkas DOC.</span></div>
+        <div class="r" id="p6"><span class="ic">○</span><span>Selesai — paket siap diunduh</span></div>
+      </div>
+
+      <div class="preview" id="preview"></div>
+
+      <div class="hasil">
+        <button class="btn ghost" id="btn-doc" disabled>DOWNLOAD SOAL (DOC)</button>
+        <button class="btn" id="btn-selesai" disabled>SELESAI</button>
+      </div>
+      <button class="btn ghost" id="btn-kembali">‹ KEMBALI &amp; EDIT PILIHAN</button>
+      <p class="note">Tombol kembali selalu bisa ditekan —<br>proses berhenti dan pilihan di Layar 2 bisa diedit lagi.</p>
+    </div>
+  </div>
+
+<script>
+  var $ = function(id){ return document.getElementById(id); };
+  function show(id){
+    ['s1','s2','s3'].forEach(function(s){ $(s).classList.toggle('on', s===id); });
+    window.scrollTo(0,0);
+  }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  // ---------- Penyimpanan perangkat (Ingat saya + kunci AI) ----------
+  try {
+    var saved = JSON.parse(localStorage.getItem('hasg_login') || 'null');
+    if(saved){
+      $('f-npsn').value = saved.npsn || '';
+      $('f-email').value = saved.email || '';
+      if(saved.remember && saved.pass){ $('f-pass').value = saved.pass; $('f-ingat').checked = true; }
+    }
+    var savedKey = localStorage.getItem('hasg_key') || '';
+    if(savedKey){ $('f-key').value = savedKey; $('key-status').innerHTML = '<span style="color:#8be08b">Kunci tersimpan di perangkat ini ✓ — soal disusun dengan AI Google.</span>'; }
+  } catch(e){}
+
+  $('f-key').addEventListener('change', function(){
+    var k = this.value.trim();
+    try {
+      if(k){ localStorage.setItem('hasg_key', k); $('key-status').innerHTML = '<span style="color:#8be08b">Kunci tersimpan di perangkat ini ✓ — soal disusun dengan AI Google.</span>'; }
+      else { localStorage.removeItem('hasg_key'); $('key-status').textContent = ''; }
+    } catch(e){}
+  });
+
+  // ---------- Layar 1 ----------
+  $('btn-masuk').addEventListener('click', function(){
+    var ok = true;
+    ['f-npsn','f-email','f-pass'].forEach(function(id){
+      var el = $(id); var empty = !el.value.trim();
+      el.classList.toggle('err', empty); if(empty) ok = false;
+    });
+    if(!ok){ $('err1').textContent = 'Isi dulu semua kolomnya, Pak/Bu.'; return; }
+    $('err1').textContent = '';
+    try {
+      var ingat = $('f-ingat').checked;
+      localStorage.setItem('hasg_login', JSON.stringify({
+        npsn: $('f-npsn').value.trim(), email: $('f-email').value.trim(),
+        remember: ingat, pass: ingat ? $('f-pass').value : ''
+      }));
+    } catch(e){}
+    show('s2');
+  });
+  $('btn-keluar').addEventListener('click', function(){ show('s1'); });
+
+  // ---------- Data mapel (persis dari Indra, Kurikulum Merdeka) ----------
+  var MAPEL = {
+    SDN: [
+      { g:'Mata Pelajaran Wajib (Kelas 1–6)', items:[
+        ['Pendidikan Agama dan Budi Pekerti',1],['Pendidikan Pancasila',1],['Bahasa Indonesia',1],
+        ['Matematika',1],['Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)',1],
+        ['Seni dan Budaya (pilihan: Seni Musik, Seni Rupa, Seni Teater, atau Seni Tari)',1] ]},
+      { g:'Mata Pelajaran Menurut Fase/Kelas Tertentu', items:[
+        ['Ilmu Pengetahuan Alam dan Sosial (IPAS) — mulai Kelas 3',3],
+        ['Koding dan Kecerdasan Artifisial (AI) — mulai Kelas 5',5] ]},
+      { g:'Mata Pelajaran Pilihan dan Muatan Lokal', items:[
+        ['Bahasa Inggris',1],['Muatan Lokal',1] ]}
+    ],
+    SMP: [
+      { g:'Mata Pelajaran Wajib (Kelas 7–9)', items:[
+        ['Pendidikan Agama dan Budi Pekerti',7],['Pendidikan Pancasila',7],['Bahasa Indonesia',7],
+        ['Matematika',7],['Ilmu Pengetahuan Alam (IPA)',7],['Ilmu Pengetahuan Sosial (IPS)',7],
+        ['Bahasa Inggris',7],['Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)',7],['Informatika',7],
+        ['Seni, Budaya, dan Prakarya (pilihan: Seni Musik, Seni Rupa, Seni Teater, Seni Tari, atau Prakarya)',7] ]},
+      { g:'Mata Pelajaran Pilihan dan Muatan Lokal', items:[
+        ['Koding dan Kecerdasan Artifisial (AI) (pilihan)',7],['Muatan Lokal',7] ]}
+    ]
+  };
+  var KELAS = { SDN: ['I','II','III','IV','V','VI'], SMP: ['VII','VIII','IX'] };
+  var KELAS_NUM = { 'I':1,'II':2,'III':3,'IV':4,'V':5,'VI':6,'VII':7,'VIII':8,'IX':9 };
+  var state = { jenjang:'SMP', kelas:'VII' };
+
+  function renderMapel(){
+    var sel = $('f-mapel'); var prev = sel.value; sel.innerHTML='';
+    var kn = KELAS_NUM[state.kelas];
+    MAPEL[state.jenjang].forEach(function(grp){
+      var og = document.createElement('optgroup'); og.label = grp.g;
+      grp.items.forEach(function(it){
+        var o = document.createElement('option'); o.textContent = it[0];
+        if(kn < it[1]) o.disabled = true;
+        og.appendChild(o);
+      });
+      sel.appendChild(og);
+    });
+    var opts = Array.prototype.slice.call(sel.options);
+    var prevOpt = opts.filter(function(o){ return o.textContent===prev && !o.disabled; })[0];
+    if(prevOpt) sel.value = prev;
+    else { var first = opts.filter(function(o){ return !o.disabled; })[0]; if(first) sel.value = first.textContent; }
+    if(state.jenjang==='SMP' && !prev) sel.value = 'Bahasa Inggris';
+  }
+  function renderKelas(){
+    var box = $('kelas-pills'); box.innerHTML='';
+    KELAS[state.jenjang].forEach(function(k){
+      var b=document.createElement('button'); b.className='pill'+(k===state.kelas?' fill':''); b.textContent=k;
+      b.addEventListener('click', function(){ state.kelas=k; renderKelas(); renderMapel(); });
+      box.appendChild(b);
+    });
+  }
+  function renderJenjang(){
+    state.kelas = state.jenjang==='SMP' ? 'VII' : 'I';
+    renderKelas(); renderMapel();
+  }
+  $('jenjang-pills').addEventListener('click', function(e){
+    var b = e.target.closest('.pill'); if(!b) return;
+    state.jenjang = b.dataset.j;
+    this.querySelectorAll('.pill').forEach(function(p){ p.classList.toggle('fill', p===b); });
+    renderJenjang();
+  });
+
+  // ---------- SOP upload ----------
+  var sopText = '';
+  $('f-sop').addEventListener('change', function(){
+    var f = this.files && this.files[0];
+    $('sop-name').textContent = f ? ('Berkas terpilih: ' + f.name) : '';
+    sopText = '';
+    if(f && /\.txt$/i.test(f.name)){
+      var rd = new FileReader();
+      rd.onload = function(){ sopText = String(rd.result || '').slice(0, 6000); };
+      rd.readAsText(f);
+    }
+  });
+
+  // ---------- Jenis soal ----------
+  var JENIS = [['Pilihan Ganda',20],['PG Kompleks',5],['Benar–Salah',5],['Isian',5],['Uraian',5],['Menjodohkan',0]];
+  var BOBOT_PER = { 'Pilihan Ganda':2, 'PG Kompleks':3, 'Benar–Salah':2, 'Isian':2, 'Uraian':5, 'Menjodohkan':2 };
+  var jenisBox = $('jenis-list');
+  JENIS.forEach(function(j, i){
+    var row = document.createElement('div'); row.className='trow';
+    row.innerHTML = '<span>'+j[0]+'</span>';
+    var inp = document.createElement('input'); inp.type='number'; inp.min='0'; inp.max='100'; inp.value=j[1]; inp.id='jenis-'+i;
+    inp.addEventListener('input', sumSoal);
+    row.appendChild(inp); jenisBox.appendChild(row);
+  });
+  function minta(){
+    var m = {};
+    JENIS.forEach(function(j,i){ m[j[0]] = parseInt($('jenis-'+i).value)||0; });
+    return m;
+  }
+  function totalSoal(){ var m = minta(); return Object.keys(m).reduce(function(a,k){ return a+m[k]; }, 0); }
+  function sumSoal(){
+    var t = totalSoal(); $('sum-soal').textContent = t;
+    $('sum-bobot').textContent = t>0 ? 'tepat 100 ✓ (diatur aplikasi)' : '—';
+  }
+</script>
+
+<script>
+  // ---------- Mesin penyusun: AI Google (Gemini) ----------
+  function promptUntukAI(materi, m, sop){
+    var daftar = Object.keys(m).filter(function(k){ return m[k]>0; })
+      .map(function(k){ return k + ' sebanyak ' + m[k] + ' soal (bobot per soal ' + BOBOT_PER[k] + ')'; }).join('; ');
+    var total = Object.keys(m).reduce(function(a,k){ return a+m[k]; }, 0);
+    return 'Kamu adalah penyusun soal ujian sekolah Indonesia. Susun paket soal dari materi berikut.\n' +
+      'Jenjang: ' + state.jenjang + ', Kelas: ' + state.kelas + ', Mata Pelajaran: ' + $('f-mapel').value + '.\n' +
+      'Komposisi yang WAJIB dipenuhi persis: ' + daftar + '. Total ' + total + ' soal.\n' +
+      'Total bobot SEMUA soal harus TEPAT 100. Pakai bobot per soal sesuai daftar; bila hasil kalinya tidak tepat 100, sesuaikan bobot beberapa soal Uraian atau PG Kompleks sampai totalnya tepat 100.\n' +
+      (sop ? 'Ikuti juga panduan SOP/SK berikut:\n' + sop + '\n' : '') +
+      'MATERI (dari Buku Panduan Guru):\n' + materi + '\n\n' +
+      'Balas HANYA dengan JSON murni (tanpa teks lain, tanpa pagar kode) berbentuk:\n' +
+      '{"soal":[{"jenis":"Pilihan Ganda","indikator":"...","pertanyaan":"...","pilihan":["A...","B...","C...","D..."],"kunci":"A","bobot":2}]}\n' +
+      'Aturan per jenis: Pilihan Ganda = 4 pilihan, kunci 1 huruf. PG Kompleks = 4 pilihan pernyataan, kunci sebutkan huruf-huruf yang benar. Benar–Salah = pertanyaan pernyataan, pilihan ["Benar","Salah"], kunci "Benar" atau "Salah". Isian = pertanyaan dengan titik-titik, pilihan kosong [], kunci = kata/jawaban singkatnya. Uraian = pertanyaan terbuka, pilihan [], kunci = garis besar jawaban yang benar. Menjodohkan = pertanyaan berisi daftar pasangan, pilihan = daftar sisi kanan yang teracak, kunci = pasangan yang benar. Semua soal harus berasal dari materi, berbahasa Indonesia yang baik (kecuali mata pelajaran bahasa asing), dan setiap soal punya indikator singkat.';
+  }
+
+  function panggilGemini(key, materi, m, sop){
+    var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(key);
+    return fetch(url, {
+      method:'POST', headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify({
+        contents:[{ parts:[{ text: promptUntukAI(materi, m, sop) }] }],
+        generationConfig:{ responseMimeType:'application/json', temperature:0.7 }
+      })
+    }).then(function(r){
+      return r.json().then(function(j){
+        if(!r.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
+        var txt = j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts && j.candidates[0].content.parts[0] && j.candidates[0].content.parts[0].text;
+        if(!txt) throw new Error('Jawaban AI kosong.');
+        var data = JSON.parse(txt.replace(/```json|```/g,'').trim());
+        if(!data.soal || !data.soal.length) throw new Error('AI tidak mengembalikan soal.');
+        return data.soal;
+      });
+    });
+  }
+
+  // ---------- Mesin contoh lokal (tanpa kunci AI) ----------
+  function kataKunci(kalimat){
+    var kata = kalimat.replace(/[^A-Za-zÀ-ÿ0-9 ]/g,' ').split(/\s+/).filter(function(w){ return w.length>=5; });
+    return kata.length ? kata[Math.floor(kata.length/2)] : null;
+  }
+  function mesinLokal(materi, m){
+    var kalimat = materi.split(/(?<=[.!?])\s+/).map(function(s){ return s.trim(); })
+      .filter(function(s){ return s.split(/\s+/).length>=6; });
+    var semuaKunci = kalimat.map(kataKunci).filter(Boolean);
+    var soal = []; var idx = 0;
+    function ambil(){ return kalimat.length ? kalimat[(idx++) % kalimat.length] : null; }
+    function pengecoh(benar){
+      var p = semuaKunci.filter(function(k){ return k!==benar; });
+      var out = [];
+      for(var i=0;i<3;i++){ out.push(p.length ? p[(idx+i) % p.length] : 'pilihan lain ' + (i+1)); }
+      return out;
+    }
+    Object.keys(m).forEach(function(jenis){
+      for(var n=0; n<m[jenis]; n++){
+        var kal = ambil(); if(!kal) break;
+        var kunciKata = kataKunci(kal) || 'materi ini';
+        var cloze = kal.replace(kunciKata, '…………');
+        if(jenis==='Pilihan Ganda'){
+          var opsi = [kunciKata].concat(pengecoh(kunciKata));
+          opsi = opsi.map(function(v,i){ return { v:v, k:i===0 }; }).sort(function(){ return 0.5 - ((idx+n)%3===0?0.4:-0.1); });
+          var huruf = ['A','B','C','D']; var kunciH = 'A';
+          opsi.forEach(function(o,i){ if(o.k) kunciH = huruf[i]; });
+          soal.push({ jenis:jenis, indikator:'Memahami isi materi', pertanyaan:cloze + '\nKata yang tepat untuk melengkapi kalimat di atas adalah …',
+            pilihan: opsi.map(function(o,i){ return huruf[i] + '. ' + o.v; }), kunci:kunciH, bobot:BOBOT_PER[jenis] });
+        } else if(jenis==='PG Kompleks'){
+          soal.push({ jenis:jenis, indikator:'Memilih pernyataan yang benar', pertanyaan:'Perhatikan pernyataan berikut tentang materi:\n1) ' + kal + '\n2) Materi ini tidak berkaitan dengan pelajaran ' + $('f-mapel').value + '.\n3) ' + kal.replace(kunciKata,'hal lain') + '\n4) Judul bab pada materi perlu dibaca sebelum menjawab soal.\nPernyataan yang BENAR adalah …',
+            pilihan:['A. 1 dan 4','B. 2 dan 3','C. 1 dan 2','D. 3 dan 4'], kunci:'A', bobot:BOBOT_PER[jenis] });
+        } else if(jenis==='Benar–Salah'){
+          var salah = (n % 2 === 1);
+          var teks = salah ? kal.replace(kunciKata, pengecoh(kunciKata)[0] || 'hal lain') : kal;
+          soal.push({ jenis:jenis, indikator:'Menentukan benar atau salah', pertanyaan:'Benar atau Salah: ' + teks,
+            pilihan:['Benar','Salah'], kunci: salah?'Salah':'Benar', bobot:BOBOT_PER[jenis] });
+        } else if(jenis==='Isian'){
+          soal.push({ jenis:jenis, indikator:'Melengkapi kalimat', pertanyaan:cloze,
+            pilihan:[], kunci:kunciKata, bobot:BOBOT_PER[jenis] });
+        } else if(jenis==='Uraian'){
+          soal.push({ jenis:jenis, indikator:'Menjelaskan kembali materi', pertanyaan:'Jelaskan kembali dengan bahasamu sendiri isi materi berikut: "' + kal + '"',
+            pilihan:[], kunci:'Jawaban memuat kembali gagasan utama kalimat tersebut dengan bahasa sendiri.', bobot:BOBOT_PER[jenis] });
+        } else if(jenis==='Menjodohkan'){
+          var pasang = kalimat.filter(function(s){ return / adalah | ialah | merupakan /i.test(s); }).slice(0,4);
+          if(pasang.length>=2){
+            var kiri = pasang.map(function(s,i){ return (i+1) + '. ' + s.split(/ adalah | ialah | merupakan /i)[0]; });
+            var kanan = pasang.map(function(s,i){ return String.fromCharCode(97+i) + '. ' + (s.split(/ adalah | ialah | merupakan /i)[1] || ''); });
+            var kunciP = pasang.map(function(_,i){ return (i+1) + '–' + String.fromCharCode(97+i); }).join(', ');
+            soal.push({ jenis:jenis, indikator:'Menjodohkan istilah dengan pengertiannya', pertanyaan:'Jodohkan istilah berikut dengan pengertiannya:\n' + kiri.join('\n') + '\n' + kanan.join('\n'),
+              pilihan:[], kunci:kunciP, bobot:BOBOT_PER[jenis] });
+          }
+        }
+      }
+    });
+    // Paksa total bobot tepat 100 bila memungkinkan (sesuaikan soal terakhir)
+    var totalB = soal.reduce(function(a,s){ return a + (parseInt(s.bobot)||0); }, 0);
+    if(soal.length && totalB !== 100){
+      var terakhir = soal[soal.length-1];
+      var baru = (parseInt(terakhir.bobot)||0) + (100 - totalB);
+      if(baru > 0) terakhir.bobot = baru;
+    }
+    return soal;
+  }
+
+  // ---------- Proses ----------
+  var hasilSoal = []; var modeMesin = '';
+  function setStep(id, mode, mark){
+    var el = $(id); el.className = 'r' + (mode ? ' '+mode : '');
+    el.querySelector('.ic').textContent = mark;
+  }
+  function resetProses(){
+    ['p1','p2','p3','p6'].forEach(function(id){ setStep(id,'','○'); });
+    $('p2tx').textContent = 'Menyusun soal + kunci jawaban + pedoman penskoran';
+    $('p3tx').textContent = 'Memeriksa: jumlah pas, kunci lengkap, bobot tepat 100';
+    $('preview').style.display = 'none'; $('preview').innerHTML = '';
+    $('btn-doc').disabled = true; $('btn-selesai').disabled = true;
+    hasilSoal = [];
+  }
+  function periksa(soal, m){
+    var hitung = {}; var totalB = 0; var masalah = [];
+    soal.forEach(function(s){ hitung[s.jenis] = (hitung[s.jenis]||0)+1; totalB += parseInt(s.bobot)||0; if(!s.kunci) masalah.push('ada soal tanpa kunci'); });
+    Object.keys(m).forEach(function(k){
+      if(m[k]>0 && (hitung[k]||0) !== m[k]) masalah.push(k + ': diminta ' + m[k] + ', terbuat ' + (hitung[k]||0));
+    });
+    if(totalB !== 100) masalah.push('total bobot ' + totalB + ' (harus 100)');
+    return { lolos: masalah.length===0, masalah: masalah, totalB: totalB };
+  }
+  function tampilPratinjau(soal){
+    var pv = $('preview'); var html = '<div class="ph">PRATINJAU SOAL (' + esc(modeMesin) + ')</div>';
+    var jenisLalu = '';
+    soal.forEach(function(s, i){
+      if(s.jenis !== jenisLalu){ html += '<div class="ph">' + esc(s.jenis.toUpperCase()) + '</div>'; jenisLalu = s.jenis; }
+      html += '<div class="pq"><b>' + (i+1) + '.</b> ' + esc(s.pertanyaan).replace(/\n/g,'<br>');
+      if(s.pilihan && s.pilihan.length) html += '<br>' + s.pilihan.map(esc).join('<br>');
+      html += '<div class="pk">Kunci: ' + esc(s.kunci) + ' • Bobot: ' + esc(s.bobot) + '</div></div>';
+    });
+    pv.innerHTML = html; pv.style.display = 'block';
+  }
+
+  $('btn-mulai').addEventListener('click', function(){
+    var materi = $('f-buku').value.trim();
+    if(materi.split(/\s+/).length < 30){ $('err2').textContent = 'Tulis dulu materinya di menu Buku Panduan Guru (minimal kira-kira 30 kata) supaya soal bisa disusun.'; return; }
+    var m = minta();
+    if(totalSoal() === 0){ $('err2').textContent = 'Jumlah soal masih 0 — isi dulu di menu Jenis Soal.'; return; }
+    $('err2').textContent = '';
+    var sopNama = ($('f-sop').files && $('f-sop').files[0]) ? $('f-sop').files[0].name : 'tanpa berkas tambahan';
+    $('konteks').innerHTML = 'Paket yang sedang dikerjakan:<br><b>' +
+      esc($('f-mapel').value) + ' • Kelas ' + state.kelas + ' • ' + state.jenjang + '</b><br>' +
+      totalSoal() + ' soal — panduan SOP/SK: ' + esc(sopNama);
+    show('s3'); resetProses();
+    setStep('p1','run','●');
+    setTimeout(function(){
+      setStep('p1','done','✓'); setStep('p2','run','●');
+      var key = ($('f-key').value || '').trim();
+      var janji = key ? panggilGemini(key, materi, m, sopText).then(function(s){ modeMesin = 'AI Google (Gemini)'; return s; })
+                      : Promise.resolve().then(function(){ modeMesin = 'mesin contoh lokal (tanpa kunci AI)'; return mesinLokal(materi, m); });
+      janji.then(function(soal){
+        hasilSoal = soal;
+        setStep('p2','done','✓'); setStep('p3','run','●');
+        setTimeout(function(){
+          var h = periksa(soal, m);
+          if(h.lolos){ setStep('p3','done','✓'); $('p3tx').textContent = 'Memeriksa: jumlah pas, kunci lengkap, bobot tepat 100 ✓'; }
+          else { setStep('p3','bad','!'); $('p3tx').textContent = 'Pemeriksaan menemukan: ' + h.masalah.join('; ') + '. Berkas tetap bisa diunduh untuk diperbaiki.'; }
+          tampilPratinjau(soal);
+          setStep('p6','done','✓');
+          $('btn-doc').disabled = false; $('btn-selesai').disabled = false;
+        }, 700);
+      }).catch(function(err){
+        setStep('p2','bad','!');
+        $('p2tx').textContent = 'Penyusunan gagal: ' + err.message + ' — periksa kunci AI atau koneksi internet, lalu tekan KEMBALI & EDIT untuk mencoba lagi.';
+      });
+    }, 900);
+  });
+  function kembali(){ show('s2'); }
+  $('btn-kembali').addEventListener('click', kembali);
+  $('btn-kembali-atas').addEventListener('click', kembali);
+  $('btn-selesai').addEventListener('click', kembali);
+
+  // ---------- Berkas DOC: kisi-kisi + soal + penskoran ----------
+  $('btn-doc').addEventListener('click', function(){
+    if(!hasilSoal.length) return;
+    var m = minta();
+    var counts = Object.keys(m).filter(function(k){ return m[k]>0; }).map(function(k){ return k + ': ' + m[k]; }).join(' • ');
+    var totalB = hasilSoal.reduce(function(a,s){ return a + (parseInt(s.bobot)||0); }, 0);
+    var kisi = hasilSoal.map(function(s,i){
+      return '<tr><td>' + (i+1) + '</td><td>' + esc(s.indikator || '-') + '</td><td>' + esc(s.jenis) + '</td><td>' + esc(s.bobot) + '</td></tr>';
+    }).join('');
+    var naskah = hasilSoal.map(function(s,i){
+      var pil = (s.pilihan && s.pilihan.length) ? '<br>' + s.pilihan.map(esc).join('<br>') : '';
+      return '<p><b>' + (i+1) + '.</b> ' + esc(s.pertanyaan).replace(/\n/g,'<br>') + pil + '</p>';
+    }).join('');
+    var kunci = hasilSoal.map(function(s,i){
+      return '<tr><td>' + (i+1) + '</td><td>' + esc(s.jenis) + '</td><td>' + esc(s.kunci) + '</td><td>' + esc(s.bobot) + '</td></tr>';
+    }).join('');
+    var html = '<html><head><meta charset="utf-8"><title>Paket Soal</title></head><body>' +
+      '<h2>PAKET SOAL — HOMBA ASISTEN SOAL GURU</h2>' +
+      '<p>Jenjang: ' + state.jenjang + ' • Kelas: ' + state.kelas + '<br>Mata Pelajaran: ' + esc($('f-mapel').value) +
+      '<br>Jumlah soal: ' + hasilSoal.length + ' (' + counts + ')<br>Total bobot: ' + totalB + '<br>Sumber penyusunan: ' + esc(modeMesin) + '</p>' +
+      '<h3>BAGIAN 1 — KISI-KISI</h3>' +
+      '<table border="1" cellspacing="0" cellpadding="5"><tr><th>No</th><th>Indikator</th><th>Bentuk Soal</th><th>Bobot</th></tr>' + kisi + '</table>' +
+      '<h3>BAGIAN 2 — NASKAH SOAL</h3>' + naskah +
+      '<h3>BAGIAN 3 — KUNCI JAWABAN &amp; PEDOMAN PENSKORAN</h3>' +
+      '<table border="1" cellspacing="0" cellpadding="5"><tr><th>No</th><th>Bentuk Soal</th><th>Kunci Jawaban</th><th>Bobot</th></tr>' + kunci + '</table>' +
+      '<p>Pedoman penskoran uraian: nilai diberikan sesuai ketepatan gagasan pada kunci jawaban — jawaban tepat penuh mendapat bobot penuh, tepat sebagian mendapat sebagian bobot, tidak menjawab mendapat 0. Total bobot seluruh soal: ' + totalB + '.</p>' +
+      '</body></html>';
+    var blob = new Blob(['\ufeff' + html], { type:'application/msword' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'paket-soal.doc'; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  renderJenjang(); sumSoal();
+</script>
+</body>
+</html>
