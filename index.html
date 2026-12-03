@@ -109,17 +109,6 @@
       <button class="btn" id="btn-masuk">MASUK</button>
       <div class="errnote" id="err1"></div>
       <p class="note">Data masuk tersimpan hanya di perangkat ini —<br>tidak dikirim ke mana pun.</p>
-
-      <div class="sect" style="margin-top:18px;">IDENTITAS UNTUK DOKUMEN (diisi sekali)</div>
-      <label>Nama Guru Mata Pelajaran</label>
-      <input type="text" id="f-guru" autocomplete="off">
-      <label>NIP Guru</label>
-      <input type="text" id="f-nipguru" autocomplete="off">
-      <label>Nama Kepala Sekolah</label>
-      <input type="text" id="f-kepsek" autocomplete="off">
-      <label>NIP Kepala Sekolah</label>
-      <input type="text" id="f-nipkepsek" autocomplete="off">
-      <div class="tiny">Nama dan NIP ini tercetak di berkas DOC hasil unduhan, pada bagian pengesahan. Tersimpan otomatis di perangkat ini — diisi sekali saja, boleh dilengkapi kapan saja.</div>
     </div>
 
     <!-- LAYAR 2 -->
@@ -168,6 +157,17 @@
       <input type="file" id="f-sop" accept=".pdf,.doc,.docx,.txt" style="display:none">
       <div class="upname" id="sop-name"></div>
       <div class="tiny">Berkas panduan tambahan untuk menguatkan data. Boleh dikosongkan. (Di versi uji web, isi berkas terbaca bila formatnya .txt; PDF/DOC tercatat namanya.)</div>
+
+      <div class="sect"><b>6.</b> IDENTITAS UNTUK DOKUMEN — DIISI SEKALI</div>
+      <label>Nama Guru Mata Pelajaran</label>
+      <input type="text" id="f-guru" autocomplete="off">
+      <label>NIP Guru</label>
+      <input type="text" id="f-nipguru" autocomplete="off">
+      <label>Nama Kepala Sekolah</label>
+      <input type="text" id="f-kepsek" autocomplete="off">
+      <label>NIP Kepala Sekolah</label>
+      <input type="text" id="f-nipkepsek" autocomplete="off">
+      <div class="tiny">Nama dan NIP ini tercetak di berkas DOC hasil unduhan, pada bagian pengesahan. Tersimpan otomatis di perangkat ini — diisi sekali saja, paket berikutnya sudah terisi sendiri.</div>
 
       <button class="btn" id="btn-mulai">MULAI BUAT SOAL →</button>
       <div class="errnote" id="err2"></div>
