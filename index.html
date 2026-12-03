@@ -109,6 +109,17 @@
       <button class="btn" id="btn-masuk">MASUK</button>
       <div class="errnote" id="err1"></div>
       <p class="note">Data masuk tersimpan hanya di perangkat ini —<br>tidak dikirim ke mana pun.</p>
+
+      <div class="sect" style="margin-top:18px;">IDENTITAS UNTUK DOKUMEN (diisi sekali)</div>
+      <label>Nama Guru Mata Pelajaran</label>
+      <input type="text" id="f-guru" autocomplete="off">
+      <label>NIP Guru</label>
+      <input type="text" id="f-nipguru" autocomplete="off">
+      <label>Nama Kepala Sekolah</label>
+      <input type="text" id="f-kepsek" autocomplete="off">
+      <label>NIP Kepala Sekolah</label>
+      <input type="text" id="f-nipkepsek" autocomplete="off">
+      <div class="tiny">Nama dan NIP ini tercetak di berkas DOC hasil unduhan, pada bagian pengesahan. Tersimpan otomatis di perangkat ini — diisi sekali saja, boleh dilengkapi kapan saja.</div>
     </div>
 
     <!-- LAYAR 2 -->
@@ -204,6 +215,10 @@
     var saved = JSON.parse(localStorage.getItem('hasg_login') || 'null');
     if(saved){
       $('f-link').value = saved.link || '';
+      $('f-guru').value = saved.guru || '';
+      $('f-nipguru').value = saved.nipguru || '';
+      $('f-kepsek').value = saved.kepsek || '';
+      $('f-nipkepsek').value = saved.nipkepsek || '';
       $('f-npsn').value = saved.npsn || '';
       $('f-email').value = saved.email || '';
       if(saved.remember && saved.pass){ $('f-pass').value = saved.pass; $('f-ingat').checked = true; }
@@ -233,6 +248,8 @@
       var ingat = $('f-ingat').checked;
       localStorage.setItem('hasg_login', JSON.stringify({
         link: $('f-link').value.trim(),
+        guru: $('f-guru').value.trim(), nipguru: $('f-nipguru').value.trim(),
+        kepsek: $('f-kepsek').value.trim(), nipkepsek: $('f-nipkepsek').value.trim(),
         npsn: $('f-npsn').value.trim(), email: $('f-email').value.trim(),
         remember: ingat, pass: ingat ? $('f-pass').value : ''
       }));
@@ -240,6 +257,17 @@
     show('s2');
   });
   $('btn-keluar').addEventListener('click', function(){ show('s1'); });
+
+  // Identitas dokumen: tersimpan otomatis setiap diubah
+  function simpanIdentitas(){
+    try {
+      var cur = JSON.parse(localStorage.getItem('hasg_login') || '{}');
+      cur.guru = $('f-guru').value.trim(); cur.nipguru = $('f-nipguru').value.trim();
+      cur.kepsek = $('f-kepsek').value.trim(); cur.nipkepsek = $('f-nipkepsek').value.trim();
+      localStorage.setItem('hasg_login', JSON.stringify(cur));
+    } catch(e){}
+  }
+  ['f-guru','f-nipguru','f-kepsek','f-nipkepsek'].forEach(function(id){ $(id).addEventListener('change', simpanIdentitas); });
 
   // ---------- Data mapel (persis dari Indra, Kurikulum Merdeka) ----------
   var MAPEL = {
@@ -537,12 +565,18 @@
       '<h2>PAKET SOAL — HOMBA ASISTEN SOAL GURU</h2>' +
       '<p>Jenjang: ' + state.jenjang + ' • Kelas: ' + state.kelas + '<br>Mata Pelajaran: ' + esc($('f-mapel').value) +
       '<br>Jumlah soal: ' + hasilSoal.length + ' (' + counts + ')<br>Total bobot: ' + totalB + '<br>Sumber penyusunan: ' + esc(modeMesin) + '</p>' +
+      '<p>Guru Mata Pelajaran: ' + esc($('f-guru').value || '…………………………') + ' — NIP. ' + esc($('f-nipguru').value || '…………………………') +
+      '<br>Kepala Sekolah: ' + esc($('f-kepsek').value || '…………………………') + ' — NIP. ' + esc($('f-nipkepsek').value || '…………………………') + '</p>' +
       '<h3>BAGIAN 1 — KISI-KISI</h3>' +
       '<table border="1" cellspacing="0" cellpadding="5"><tr><th>No</th><th>Indikator</th><th>Bentuk Soal</th><th>Bobot</th></tr>' + kisi + '</table>' +
       '<h3>BAGIAN 2 — NASKAH SOAL</h3>' + naskah +
       '<h3>BAGIAN 3 — KUNCI JAWABAN &amp; PEDOMAN PENSKORAN</h3>' +
       '<table border="1" cellspacing="0" cellpadding="5"><tr><th>No</th><th>Bentuk Soal</th><th>Kunci Jawaban</th><th>Bobot</th></tr>' + kunci + '</table>' +
       '<p>Pedoman penskoran uraian: nilai diberikan sesuai ketepatan gagasan pada kunci jawaban — jawaban tepat penuh mendapat bobot penuh, tepat sebagian mendapat sebagian bobot, tidak menjawab mendapat 0. Total bobot seluruh soal: ' + totalB + '.</p>' +
+      '<br><table width="100%"><tr>' +
+      '<td width="50%">Mengetahui,<br>Kepala Sekolah<br><br><br><br><b>' + esc($('f-kepsek').value || '…………………………') + '</b><br>NIP. ' + esc($('f-nipkepsek').value || '…………………………') + '</td>' +
+      '<td width="50%">Guru Mata Pelajaran<br><br><br><br><br><b>' + esc($('f-guru').value || '…………………………') + '</b><br>NIP. ' + esc($('f-nipguru').value || '…………………………') + '</td>' +
+      '</tr></table>' +
       '</body></html>';
     var blob = new Blob(['\ufeff' + html], { type:'application/msword' });
     var a = document.createElement('a');
